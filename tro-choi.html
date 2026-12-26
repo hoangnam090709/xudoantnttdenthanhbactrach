@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chủ Nhật ở Bác Trạch — trò chơi | Xứ Đoàn TNTT Giuse Đặng Đình Viên</title>
+<meta name="description" content="Game phiêu lưu 3D trong sân Đền Thánh Bác Trạch: quên khăn quàng, trốn ra cổng mua xúc xích, chạy đua với tiếng còi tập trung và gom Phiếu Bé Ngoan. Chơi ngay trên trình duyệt, cả trên điện thoại.">
+<meta name="theme-color" content="#c8161d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Xứ Đoàn TNTT Giuse Đặng Đình Viên">
+<meta property="og:title" content="Chủ Nhật ở Bác Trạch — trò chơi của Xứ đoàn">
+<meta property="og:description" content="Nghịch thì nghịch, nhưng xứ đoàn cần là có mặt! Game phiêu lưu 3D trong sân Đền Thánh Bác Trạch.">
+<meta property="og:image" content="https://xudoantnttdenthanhbactrach.netlify.app/assets/img/photos/hoa-man-coi-xep-hang.jpg">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/logo-64.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/logo-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/tro-choi.css">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" crossorigin>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script>!function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}}()</script>
+</head>
+<body data-page="game">
+<div id="site-header"></div>
+<main id="noi-dung" class="wrap" tabindex="-1">
+  <header class="page-title">
+    <p class="kicker">Trò chơi của Xứ đoàn</p>
+    <h1>Chủ Nhật ở Bác Trạch</h1>
+    <p>Sáng Chủ Nhật ở Đền Thánh Bác Trạch. Bạn là đoàn sinh nghịch nhất xứ đoàn: quên khăn quàng, trốn ra cổng mua xúc xích, và lúc nào cũng có anh Trưởng cầm còi chạy ngay sau lưng. Lén lút, chạy đua với tiếng còi tập trung, gom Phiếu Bé Ngoan, và cố đừng để bị chép phạt 100 lần. Nghịch thì nghịch, nhưng xứ đoàn cần là có mặt!</p>
+  </header>
+
+  <section class="g-root" id="g-root" data-state="loading" aria-label="Trò chơi Chủ Nhật ở Bác Trạch">
+    <div class="g-stage" id="g-stage"></div>
+
+    <!-- ===================== HUD ===================== -->
+    <div class="g-hud" id="g-hud" aria-hidden="true">
+
+      <!-- trên trái: Sao Kỷ Luật, Thể lực, Sổ điểm danh -->
+      <div class="g-tl">
+        <div class="g-sao" id="g-sao" title="Sao Kỷ Luật">
+          <span class="g-khan"></span><span class="g-khan"></span><span class="g-khan"></span><span class="g-khan"></span><span class="g-khan"></span>
+        </div>
+        <div class="g-thanh g-theluc" title="Thể lực"><i id="g-theluc-i"></i></div>
+        <p class="g-ghiso" id="g-ghiso" hidden></p>
+        <div class="g-hoa" id="g-hoa" title="Bó Hoa Thiêng">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="g-thanh g-tn" id="g-trangnghiem" title="Trang nghiêm" hidden><i id="g-trangnghiem-i"></i></div>
+        <div class="g-dem" id="g-dem" hidden>
+          <div class="g-thanh g-pin" title="Pin đèn"><i id="g-pin-i"></i></div>
+          <div class="g-thanh g-tim" title="Tim đập"><i id="g-tim-i"></i></div>
+        </div>
+      </div>
+
+      <!-- trên phải: bản đồ, đồng hồ, Phiếu, tiền -->
+      <div class="g-tr">
+        <canvas class="g-bando" id="g-bando" width="150" height="140" aria-hidden="true"></canvas>
+        <div class="g-gio-hop">
+          <b id="g-gio">07:00</b>
+          <span id="g-tenkhung">Đến nhà thờ</span>
+        </div>
+        <div class="g-tien-hop">
+          <span class="g-phieu-hop" title="Phiếu Bé Ngoan">🎫 <b id="g-phieu">0</b> <small id="g-phieugui"></small></span>
+          <span title="Tiền tiêu vặt">💰 <b id="g-tien">10k</b></span>
+        </div>
+      </div>
+
+      <!-- giữa trên: mục tiêu và đồng hồ đếm ngược -->
+      <div class="g-mt-hop" hidden>
+        <p class="g-mt" id="g-muctieu"></p>
+        <span class="g-buoc" id="g-buoc"></span>
+        <b class="g-dongho" id="g-dongho" hidden></b>
+      </div>
+
+      <p class="g-baodong" id="g-baodong" hidden>BÁO ĐỘNG ĐỎ — CỔNG ĐÃ BỊ PHONG TOẢ</p>
+
+      <!-- mũi tên chỉ dẫn tới mục tiêu -->
+      <div class="g-chidan" id="g-chidan" hidden><span>▲</span></div>
+
+      <!-- gợi ý bấm E -->
+      <p class="g-tuongtac" id="g-tuongtac" hidden></p>
+
+      <!-- thông báo ngắn -->
+      <div class="g-nhac" id="g-nhac" aria-live="polite"></div>
+
+      <!-- bong bóng thoại trên đầu NPC -->
+      <div class="g-bong" id="g-bong"></div>
+
+      <!-- dưới: 4 ô vật phẩm nhanh -->
+      <div class="g-onhanh" id="g-onhanh"></div>
+
+      <!-- điều khiển cảm ứng -->
+      <div class="g-joy" id="g-joy" aria-hidden="true"><div class="g-joy-knob" id="g-joy-knob"></div></div>
+      <div class="g-nut-cu" aria-hidden="true">
+        <button type="button" class="g-hud-bam g-b-e" data-g="e" aria-label="Tương tác">E</button>
+        <button type="button" class="g-hud-bam g-b-chay" data-g="chay" aria-label="Chạy">Chạy</button>
+        <button type="button" class="g-hud-bam g-b-ngoi" data-g="ngoi" aria-label="Ngồi thụp">Thụp</button>
+      </div>
+      <div class="g-nut-goc" aria-hidden="true">
+        <button type="button" class="g-hud-bam" data-g="cap" aria-label="Cặp sách">🎒</button>
+        <button type="button" class="g-hud-bam" data-g="ban" aria-label="Bắn súng nước">💧</button>
+        <button type="button" class="g-hud-bam" id="g-fs" aria-label="Toàn màn hình">⛶</button>
+        <button type="button" class="g-hud-bam" data-g="tamdung" aria-label="Tạm dừng">⏸</button>
+      </div>
+    </div>
+
+    <!-- ===================== HỘP THOẠI ===================== -->
+    <div class="g-thoai" id="g-thoai" hidden>
+      <div class="g-thoai-in">
+        <b class="g-thoai-ten" id="g-thoai-ten"></b>
+        <p class="g-thoai-loi" id="g-thoai-loi"></p>
+        <p class="g-thoai-hd" id="g-thoai-hd"></p>
+        <div class="g-thoai-chon" id="g-thoai-chon"></div>
+        <span class="g-thoai-tiep" id="g-thoai-tiep">bấm để tiếp tục ⏎</span>
+      </div>
+    </div>
+
+    <!-- dòng chữ bài học -->
+    <p class="g-chu" id="g-chu" hidden></p>
+
+    <!-- màn hình lớn và mini-game -->
+    <div class="g-man" id="g-man" hidden></div>
+    <div class="g-modal" id="g-modal" hidden></div>
+
+    <!-- màn bắt đầu -->
+    <div class="g-batdau" id="g-batdau" hidden></div>
+
+    <!-- tạm dừng -->
+    <div class="g-tamdung" id="g-tamdung" hidden></div>
+
+    <!-- đang tải -->
+    <div class="g-loading" id="g-loading" role="status" aria-live="polite">
+      <div class="g-spin" aria-hidden="true"></div>
+      <p id="g-load-text">Đang dựng sân Đền Thánh…</p>
+      <div class="g-bar" aria-hidden="true"><i id="g-load-bar"></i></div>
+    </div>
+
+    <!-- không chạy được -->
+    <div class="g-fallback" id="g-fallback" hidden>
+      <img src="assets/img/photos/hoa-man-coi-xep-hang.jpg" alt="Đoàn sinh xứ đoàn xếp hàng trước Đền Thánh Bác Trạch" loading="lazy">
+      <div>
+        <p><b>Không chạy được trò chơi.</b> <span id="g-fallback-why">Trình duyệt hoặc máy của bạn chưa hỗ trợ WebGL.</span></p>
+        <p>Bạn vẫn có thể <a href="den-thanh-3d.html">tham quan Đền Thánh 3D</a> hoặc đọc <a href="den-thanh.html">lịch sử Đền Thánh</a>.</p>
+      </div>
+    </div>
+    <noscript><div class="g-fallback"><p>Cần bật JavaScript để chơi. Mời bạn <a href="den-thanh-3d.html">tham quan Đền Thánh 3D</a>.</p></div></noscript>
+  </section>
+
+  <!-- ===================== GIỚI THIỆU DƯỚI KHUNG GAME ===================== -->
+  <section class="g-gioithieu prose">
+    <h2>Cách chơi</h2>
+    <div class="g-dk-bang">
+      <div>
+        <h3>Máy tính</h3>
+        <ul>
+          <li><b>W A S D</b> — đi; giữ <b>Shift</b> để chạy</li>
+          <li><b>Chuột</b> — kéo để xoay camera; lăn để phóng to</li>
+          <li><b>C</b> — ngồi thụp (lén lút, không gây tiếng dép)</li>
+          <li><b>E</b> — tương tác: nói chuyện, lên xe, nhận nhiệm vụ</li>
+          <li><b>1–4</b> — vật phẩm nhanh · <b>Q</b> — mở cặp sách</li>
+          <li><b>H</b> — ngân nga cho đỡ sợ (Nhiệm vụ 4)</li>
+          <li><b>Esc</b> — tạm dừng</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Điện thoại</h3>
+        <ul>
+          <li>Cần ảo bên trái để đi</li>
+          <li>Vuốt nửa phải màn hình để xoay camera</li>
+          <li>Nút <b>Chạy</b> và <b>Thụp</b> ở góc phải</li>
+          <li>Nút <b>E</b> để tương tác</li>
+          <li>Nút ⛶ để chơi toàn màn hình</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Sao Kỷ Luật</h2>
+    <p>Góc trên trái có năm chiếc khăn quàng. Càng nghịch càng sáng nhiều khăn, và cả sân phản ứng khác nhau theo từng mức:</p>
+    <ol class="g-sao-ds">
+      <li><b>1 sao</b> — đi muộn, quên khăn quàng, quên sơ vin, chạy trong hành lang. Huynh trưởng mở sổ đi tới nhắc nhẹ, chưa ai đuổi.</li>
+      <li><b>2 sao</b> — nói chuyện riêng, ăn quà vặt trong giờ học. Tầm nhìn của Huynh trưởng tăng lên.</li>
+      <li><b>3 sao</b> — trốn tiết ra cổng, đá bóng vào phòng hội đồng. Tổ kỷ luật thổi còi rượt quanh sân.</li>
+      <li><b>4 sao</b> — bốc đầu xe đạp điện, trêu chó làm loạn hàng ngũ. Các bác Ban Hành Giáo vào cuộc, chặn các lối tắt.</li>
+      <li><b>5 sao</b> — trèo tháp chuông bấm chuông nhầm giờ, chiếm micro hát karaoke. <b>Báo động đỏ:</b> cả xứ đoàn phong toả cổng, Đội Kèn vừa đuổi vừa thổi nhạc rượt.</li>
+    </ol>
+    <p><b>Cách hạ sao:</b> lặn ra khỏi tầm mắt mọi người, trốn sau đài Đức Mẹ hay chui gầm sân khấu, đứng nghiêm trong hàng của ngành mình, dùng khăn quàng dự phòng, làm việc tốt — hoặc tự đến gặp Huynh trưởng xin lỗi. Tự thú thì về 0 sao mà không bị ghi sổ.</p>
+
+    <h2>Bó Hoa Thiêng</h2>
+    <p>Mỗi việc tốt là một bông hoa: bưng ghế cho ca đoàn, nhặt rác trên sân, quét lá giúp bác bảo vệ, dắt em Chiên Con đi lạc về hàng, tưới cây quanh đài Đức Mẹ, trả xe về đúng chỗ. Đủ năm bông trong một buổi thành một Bó Hoa Thiêng, mang nộp cho chị Sổ được thêm Phiếu — và Huynh trưởng sẽ bỏ qua cho bạn một lỗi nhỏ kế tiếp.</p>
+
+    <h2>Nghịch ngoài sân, nghiêm trong nhà thờ</h2>
+    <p>Mọi trò nghịch chỉ diễn ra ở sân, hành lang và cổng. Thềm và bên trong Đền Thánh là vùng trang nghiêm: nhân vật tự đi chậm lại, không dùng được vật phẩm, và đang bị đuổi thì không vào được. Mỗi nhiệm vụ khép lại bằng một bài học nhỏ — đúng giờ, xin phép, rủ nhau cùng làm, can đảm.</p>
+
+    <h2>Về trò chơi này</h2>
+    <p>Trò chơi dùng lại chính mô hình 3D Đền Thánh Bác Trạch của trang <a href="den-thanh-3d.html">Tham quan Đền Thánh 3D</a>, dựng thêm khuôn viên xứ đoàn: cổng chính, cổng phụ, quán cổng, nhà Giáo lý và mái hiên, nhà xứ, sân khấu, phòng âm thanh, bãi xe. Tỉ lệ và vị trí các khu chỉ <b>gần đúng</b> — mô hình dựng theo ảnh chụp, không có bản vẽ kỹ thuật.</p>
+    <p>Tất cả nhân vật đều là <b>nhân vật hư cấu</b>, đặt biệt danh theo tính cách (anh Còi, chị Sổ, bác Trùm, Tí Sún…) để không trùng với người thật trong giáo xứ. Không ai bị bôi xấu: người bị cười nhiều nhất luôn là nhân vật chính và Tí Sún.</p>
+    <p class="g-nguon">Tiến trình được lưu ngay trong trình duyệt của bạn, không gửi đi đâu cả. Huynh trưởng muốn sửa nội dung (màu khăn từng ngành, khẩu hiệu, giờ sinh hoạt, ngân hàng câu đố Giáo lý) thì sửa trong các tệp <code>assets/js/game/noidung/</code> — có ghi chú hướng dẫn từng chỗ, không cần biết lập trình. Thư viện đồ hoạ: <a href="https://threejs.org" rel="noopener">three.js</a>.</p>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/lich.js"></script>
+<script src="assets/js/app.js"></script>
+<script type="module" src="assets/js/game/main.js"></script>
+</body>
+</html>

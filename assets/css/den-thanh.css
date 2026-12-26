@@ -1,0 +1,161 @@
+/* =====================================================================
+   Trang "Đền Thánh" (den-thanh.html) – lịch sử Đền Thánh Bác Trạch
+   Chỉ dùng biến màu của style.css để tự đổi theo nền tối.
+   ===================================================================== */
+
+/* ---------- Đầu trang ---------- */
+.dt-hero { text-align: center; padding: 0 0 22px; }
+.dt-hero .crumbs { margin-bottom: 14px; }
+.dt-hero h1 { font: 700 clamp(38px, 7.2vw, 78px)/1.02 var(--serif); letter-spacing: -.02em; margin: 10px 0 14px; }
+.dt-hero .dek { font: italic 400 clamp(17.5px, 2.1vw, 22px)/1.55 var(--serif); color: var(--ink-2); max-width: 700px; margin: 0 auto 12px; }
+.dt-where { margin: 0; font: 600 11.5px/1.6 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.dt-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
+
+.dt-cover { margin: 6px 0 0; }
+.dt-cover-photo { display: block; aspect-ratio: 16 / 8; }
+.dt-cover-photo img { object-position: 50% 35%; }
+.dt-cover figcaption { max-width: 760px; }
+
+.dt-zoom { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: zoom-in; text-align: left; }
+.dt-zoom .photo { display: block; }
+
+/* ---------- Dải số liệu ---------- */
+.dt-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 30px 0 8px; border-top: 3px double var(--ink); border-bottom: 1px solid var(--rule); }
+.dt-facts div { padding: 18px 20px; border-left: 1px solid var(--rule); }
+.dt-facts div:first-child { border-left: 0; padding-left: 0; }
+.dt-facts b { display: block; font: 700 clamp(30px, 3.6vw, 42px)/1 var(--serif); color: var(--red); }
+.dt-facts b small { font-size: .5em; color: var(--ink-2); }
+.dt-facts span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+
+/* ---------- Bố cục: mục lục + nội dung ---------- */
+.dt-layout { display: grid; grid-template-columns: 210px minmax(0, 760px); gap: 52px; justify-content: center; margin-top: 34px; }
+.dt-main { min-width: 0; }
+.dt-sec { scroll-margin-top: 64px; }
+
+.dt-toc { position: sticky; top: 64px; align-self: start; border-top: 3px solid var(--ink); padding-top: 12px; font-size: 14.5px; }
+.dt-toc-title { margin: 0 0 10px; font: 700 11.5px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+.dt-toc ol { list-style: none; margin: 0; padding: 0; counter-reset: dt; }
+.dt-toc li { counter-increment: dt; border-bottom: 1px dotted var(--rule); }
+.dt-toc li a { display: grid; grid-template-columns: 26px minmax(0, 1fr); padding: 8px 0; line-height: 1.35; color: var(--ink-2); }
+.dt-toc li a::before { content: counter(dt, decimal-leading-zero); font: 700 12px/1.6 var(--serif); color: var(--ink-3); }
+.dt-toc li a:hover, .dt-toc li a[aria-current] { color: var(--red); }
+.dt-toc li a[aria-current]::before { color: var(--red); }
+.dt-toc-3d { display: inline-block; margin-top: 14px; font: 600 12.5px/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--red); border-bottom: 1.5px solid currentColor; padding-bottom: 2px; }
+
+/* .prose không chữ hoa lớn đầu đoạn cho các khối phụ */
+.prose.no-drop > p:first-of-type::first-letter { float: none; font: inherit; padding: 0; color: inherit; }
+.prose .note p { margin: 0 0 10px; }
+.prose .note p:last-child { margin-bottom: 0; }
+
+/* ---------- Dòng thời gian ---------- */
+.dt-timeline li { position: relative; }
+.dt-timeline li > div { line-height: 1.6; }
+.dt-timeline b { font-family: var(--serif); }
+.dt-timeline .dt-key time { color: var(--paper); background: var(--red); padding: 1px 8px; justify-self: start; align-self: start; }
+
+/* ---------- Sáu ngôi thánh đường ---------- */
+.dt-churches { list-style: none; margin: 6px 0 24px; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.dt-churches li { position: relative; background: var(--paper-2); border-top: 4px solid var(--rule); padding: 12px 10px 12px; min-height: 104px; }
+.dt-churches li:nth-child(1) { border-top-color: var(--n-hong); }
+.dt-churches li:nth-child(2) { border-top-color: var(--n-la); }
+.dt-churches li:nth-child(3) { border-top-color: var(--n-duong); }
+.dt-churches li:nth-child(4) { border-top-color: var(--n-vang); }
+.dt-churches li:nth-child(5) { border-top-color: var(--n-nau); }
+.dt-churches i { display: block; font: italic 400 13px/1 var(--serif); color: var(--ink-3); }
+.dt-churches b { display: block; margin: 8px 0 4px; font: 700 20px/1.1 var(--serif); }
+.dt-churches span { display: block; font-size: 13px; line-height: 1.35; color: var(--ink-2); }
+.dt-churches li.now { background: #a3121a; border-top-color: #6d0a10; color: #fff; }
+:root[data-theme="dark"] .dt-churches li.now { background: #7c1016; border-top-color: #ef4b4f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dt-churches li.now { background: #7c1016; border-top-color: #ef4b4f; } }
+.dt-churches li.now i, .dt-churches li.now span { color: rgba(255, 255, 255, .88); }
+.dt-churches li.now b { font-size: 17px; }
+
+/* ---------- Số liệu kiến trúc ---------- */
+.dt-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 24px 0 8px; border-top: 1px solid var(--rule); }
+.dt-stats div { padding: 16px 14px 14px; border-bottom: 1px solid var(--rule); border-left: 1px solid var(--rule); display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.dt-stats div:nth-child(4n + 1) { border-left: 0; padding-left: 0; }
+.dt-stats dt { font-size: 13.5px; line-height: 1.35; color: var(--ink-2); margin-top: 6px; }
+.dt-stats dd { margin: 0; font: 700 clamp(28px, 3.2vw, 36px)/1 var(--serif); color: var(--ink); }
+.dt-stats dd small { font-size: .5em; color: var(--red); margin-left: 2px; }
+
+/* ---------- Ảnh trong bài ---------- */
+.dt-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 26px 0; }
+.dt-duo figure, .dt-side { margin: 0; }
+.dt-side { margin-top: 18px; }
+.dt-side .photo { aspect-ratio: 3 / 2; }
+.dt-side .photo img { object-position: 50% 30%; }
+.dt-zoom:focus-visible .photo { outline: 2px solid var(--red); outline-offset: 3px; }
+
+/* ---------- Kêu gọi xem 3D ---------- */
+.dt-cta { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 26px; align-items: center; margin: 34px 0 6px; padding: 26px 28px; background: #a3121a; color: #fff; position: relative; overflow: hidden; }
+.dt-cta::after { content: ""; position: absolute; right: -70px; bottom: -90px; width: 240px; height: 240px; border: 2px solid rgba(255, 255, 255, .16); border-radius: 50%; pointer-events: none; }
+.dt-cta-art { width: 120px; height: 120px; color: #ffd84d; }
+.dt-cta .kicker { color: #ffd84d; }
+.dt-cta h2 { margin: 6px 0 8px; font: 700 clamp(24px, 3vw, 32px)/1.15 var(--serif); color: #fff; }
+.dt-cta p { margin: 0 0 16px; opacity: .94; }
+.dt-cta .dt-cta-btn { background: #fff; border-color: #fff; color: #8e0e13; position: relative; z-index: 1; }
+.dt-cta .dt-cta-btn:hover { background: #ffd84d; border-color: #ffd84d; color: #1f1b17; }
+:root[data-theme="dark"] .dt-cta { background: #7c1016; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dt-cta { background: #7c1016; } }
+
+/* ---------- Tham quan ---------- */
+.dt-visit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin: 0 0 8px; }
+.dt-visit div { padding: 12px 0; border-bottom: 1px dotted var(--rule); }
+.dt-visit dt { font: 700 11px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.dt-visit dd { margin: 6px 0 0; font: 400 18.5px/1.45 var(--serif); }
+.dt-copy { margin-left: 6px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink-2); font: 600 11.5px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; padding: 6px 9px; cursor: pointer; vertical-align: 2px; }
+.dt-copy:hover { border-color: var(--red); color: var(--red); }
+
+.dt-map { margin: 26px 0 0; }
+.dt-map iframe { display: block; width: 100%; height: 380px; border: 1px solid var(--rule); background: var(--paper-2); }
+.dt-map figcaption a { color: var(--red); border-bottom: 1px solid currentColor; }
+:root[data-theme="dark"] .dt-map iframe { filter: brightness(.86) contrast(1.05); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dt-map iframe { filter: brightness(.86) contrast(1.05); } }
+
+/* ---------- Nguồn ---------- */
+.dt-sources { margin: 0; padding-left: 22px; font: 400 15px/1.6 var(--sans); color: var(--ink-2); }
+.dt-sources li { margin: 0 0 10px; overflow-wrap: anywhere; }
+.dt-sources li::marker { color: var(--red); font-weight: 700; }
+.dt-sources a { color: var(--red); border-bottom: 1px solid currentColor; }
+.dt-fineprint { margin: 18px 0 0; padding: 14px 18px; background: var(--paper-2); border-left: 3px solid var(--n-vang); font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
+.dt-fineprint a { color: var(--red); border-bottom: 1px solid currentColor; }
+
+/* ---------- Màn hình vừa và nhỏ ---------- */
+@media (max-width: 1024px) {
+  .dt-layout { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .dt-main { max-width: 760px; width: 100%; margin: 0 auto; }
+  .dt-toc { position: static; max-width: 760px; width: 100%; margin: 0 auto; background: var(--paper-2); border-top-width: 3px; padding: 14px 16px; }
+  .dt-toc ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
+}
+@media (max-width: 860px) {
+  .dt-cover-photo { aspect-ratio: 4 / 3; }
+  .dt-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dt-facts div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .dt-facts div:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+  .dt-churches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dt-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dt-stats div:nth-child(4n + 1) { border-left: 1px solid var(--rule); padding-left: 14px; }
+  .dt-stats div:nth-child(2n + 1) { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 600px) {
+  .dt-hero h1 { margin-top: 8px; }
+  .dt-actions .btn { flex: 1 1 100%; justify-content: center; }
+  .dt-facts div { padding: 14px 12px; }
+  .dt-facts div:nth-child(2n) { padding-right: 0; }
+  .dt-toc ol { grid-template-columns: minmax(0, 1fr); }
+  .dt-duo { grid-template-columns: minmax(0, 1fr); }
+  .dt-cta { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 22px 18px; }
+  .dt-cta-art { width: 72px; height: 72px; }
+  .dt-cta .dt-cta-btn { width: 100%; justify-content: center; }
+  .dt-visit { grid-template-columns: minmax(0, 1fr); }
+  .dt-visit dd { font-size: 17.5px; }
+  .dt-map iframe { height: 300px; }
+  .dt-churches b { font-size: 18px; }
+  .dt-churches li.now b { font-size: 15px; }
+  .dt-timeline .dt-key time { justify-self: start; }
+}
+
+@media print {
+  .dt-toc, .dt-actions, .dt-cta, .dt-map iframe, .dt-copy { display: none !important; }
+  .dt-layout { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,101 @@
+/* Trang mô hình 3D Đền Thánh – dùng biến màu của style.css (tự đổi theo nền tối) */
+.c3d {
+  --c3d-panel: var(--paper);
+  position: relative; height: min(78vh, 760px); min-height: 440px;
+  background: #1a1d22; border: 1px solid var(--rule); overflow: hidden;
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  isolation: isolate;
+}
+.c3d-stage { position: absolute; inset: 0; touch-action: none; cursor: grab; }
+.c3d-stage:active { cursor: grabbing; }
+.c3d[data-mode="walk"] .c3d-stage { cursor: crosshair; }
+.c3d-stage canvas { display: block; width: 100%; height: 100%; outline: none; }
+.c3d.is-fs { position: fixed; inset: 0; z-index: 2000; height: 100%; min-height: 0; border: 0; }
+.c3d:fullscreen { height: 100%; border: 0; }
+.c3d:-webkit-full-screen { height: 100%; width: 100%; border: 0; }
+
+/* thanh công cụ trên */
+.c3d-top { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none; z-index: 3; }
+.c3d-group { display: flex; gap: 6px; pointer-events: auto; flex-wrap: wrap; }
+.c3d-btn, .c3d-icon, .c3d-chip {
+  font: 600 13px/1 var(--sans); color: var(--ink); background: var(--paper);
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  border: 1px solid var(--rule); border-radius: 999px; cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .18); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.c3d-btn { padding: 10px 14px; white-space: nowrap; }
+.c3d-icon { width: 40px; height: 40px; display: inline-grid; place-items: center; padding: 0; }
+.c3d-icon svg { width: 20px; height: 20px; }
+.c3d-btn[aria-pressed="true"], .c3d-icon[aria-pressed="true"], .c3d-chip[aria-current="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+.c3d-btn:hover, .c3d-icon:hover, .c3d-chip:hover { border-color: var(--red); }
+.c3d-btn:focus-visible, .c3d-icon:focus-visible, .c3d-chip:focus-visible, .c3d-close:focus-visible { outline: 3px solid var(--n-vang, #f2b705); outline-offset: 2px; }
+
+/* điểm tham quan */
+.c3d-hot { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; gap: 6px; padding: 2px 10px; overflow-x: auto; scrollbar-width: none; z-index: 3; }
+.c3d-hot::-webkit-scrollbar { display: none; }
+.c3d-chip { flex: 0 0 auto; padding: 9px 13px; font-weight: 500; }
+.c3d-chip .k { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--n-xanh, #2f7d4a); margin-right: 7px; vertical-align: 1px; }
+.c3d-chip[data-mode="walk"] .k { background: var(--n-vang, #f2b705); }
+
+/* khung thông tin */
+.c3d-info {
+  position: absolute; left: 10px; bottom: 62px; width: min(400px, calc(100% - 20px)); max-height: calc(100% - 140px); overflow: auto;
+  background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-left: 4px solid var(--red);
+  padding: 12px 38px 12px 14px; box-shadow: 0 6px 24px rgba(0, 0, 0, .25); z-index: 4;
+  font: 400 14px/1.55 var(--sans);
+}
+.c3d-info h2 { font: 700 17px/1.3 var(--serif); margin: 0 0 6px; }
+.c3d-info p { margin: 0; color: var(--ink-2); }
+.c3d-close { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border: 0; background: transparent; color: var(--ink-2); font: 400 24px/1 var(--sans); cursor: pointer; border-radius: 50%; }
+.c3d-close:hover { background: var(--paper-3); color: var(--ink); }
+
+/* cần điều khiển (điện thoại) */
+.c3d-joy { position: absolute; left: 18px; bottom: 64px; width: 116px; height: 116px; border-radius: 50%; background: rgba(255, 255, 255, .14); border: 2px solid rgba(255, 255, 255, .45); z-index: 3; touch-action: none; display: grid; place-items: center; }
+.c3d-joy-knob { width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, .75); box-shadow: 0 2px 8px rgba(0, 0, 0, .3); pointer-events: none; transition: transform .05s; }
+.c3d-joy[hidden] { display: none; }
+@media (hover: hover) and (pointer: fine) { .c3d-joy { display: none; } }
+
+/* chuyển cảnh */
+.c3d-fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity .35s ease; z-index: 5; }
+.c3d-fade.on { opacity: 1; }
+
+/* hướng dẫn */
+.c3d-help { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, .45); z-index: 6; padding: 12px; }
+.c3d-help[hidden] { display: none; }
+.c3d-help-card { position: relative; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-top: 4px solid var(--red); max-width: 520px; width: 100%; max-height: 100%; overflow: auto; padding: 16px 20px; font: 400 14.5px/1.55 var(--sans); user-select: text; -webkit-user-select: text; }
+.c3d-help-card h2 { font: 700 20px/1.2 var(--serif); margin: 0 0 6px; }
+.c3d-help-card h3 { font: 700 12px/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin: 14px 0 4px; }
+.c3d-help-card ul { margin: 0; padding-left: 18px; }
+.c3d-help-card p { margin: 10px 0 0; }
+.c3d-q { text-align: right; }
+
+/* đang tải / không hỗ trợ */
+.c3d-loading { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; background: radial-gradient(circle at 50% 40%, #2b3440, #12151a); color: #e9eef3; z-index: 7; font: 500 14px/1.4 var(--sans); text-align: center; padding: 20px; }
+.c3d[data-state="ready"] .c3d-loading { display: none; }
+.c3d-spin { width: 42px; height: 42px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .2); border-top-color: #fff; animation: c3dspin 1s linear infinite; }
+@keyframes c3dspin { to { transform: rotate(360deg); } }
+.c3d-bar { width: 200px; height: 4px; background: rgba(255, 255, 255, .2); border-radius: 2px; overflow: hidden; }
+.c3d-bar i { display: block; height: 100%; width: 5%; background: var(--red); transition: width .25s; }
+.c3d-fallback { position: absolute; inset: 0; z-index: 8; background: var(--paper); color: var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 20px; padding: 20px; font: 400 15px/1.55 var(--sans); }
+.c3d-fallback[hidden] { display: none; }
+.c3d-fallback img { width: 100%; height: 100%; max-height: 100%; object-fit: cover; }
+.c3d[data-state="error"] .c3d-loading, .c3d[data-state="error"] .c3d-top, .c3d[data-state="error"] .c3d-hot { display: none; }
+.c3d[data-state="loading"] .c3d-hot, .c3d[data-state="loading"] .c3d-top { visibility: hidden; }
+
+.c3d-about { max-width: 760px; margin: 28px auto 10px; }
+.c3d-about h2 { font: 700 22px/1.3 var(--serif); }
+.c3d-src { font-size: 14px; color: var(--ink-2); }
+
+@media (max-width: 640px) {
+  .c3d { height: 74vh; min-height: 420px; margin-left: -4px; margin-right: -4px; }
+  .c3d-btn { padding: 9px 11px; font-size: 12.5px; }
+  .c3d-icon { width: 36px; height: 36px; }
+  .c3d-info { bottom: 56px; max-height: 42%; font-size: 13.5px; }
+  .c3d-fallback { grid-template-columns: 1fr; align-content: start; }
+  .c3d-fallback img { max-height: 200px; }
+  .c3d-joy { width: 104px; height: 104px; bottom: 58px; }
+  .c3d-top .c3d-group:last-child { flex-wrap: nowrap; }
+  /* khi đi bên trong: khung thông tin lên trên để chừa chỗ cho cần điều khiển */
+  .c3d[data-mode="walk"] .c3d-info { top: 100px; bottom: auto; max-height: 34%; }
+}
+@media (prefers-reduced-motion: reduce) { .c3d-spin { animation: none; } .c3d-fade { transition: none; } }
